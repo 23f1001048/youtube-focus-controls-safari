@@ -8,26 +8,27 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand-mark" aria-hidden="true">F</div>
+    <img class="brand-mark" src="icons/icon48.png" alt="">
     <div class="brand-copy">
-      <h1>YouTube Focus</h1>
-      <p>Shape your viewing space</p>
+      <h1>Focus controls</h1>
+      <p>Make YouTube yours</p>
     </div>
-    <label class="switch master-switch" title="Turn all focus rules on or off">
-      <input id="enabled" type="checkbox" aria-label="Enable focus rules">
-      <span class="slider"></span>
-    </label>
+    <label class="master-control"><span id="power-state">On</span><span class="switch master-switch" title="Turn all focus rules on or off"><input id="enabled" type="checkbox" aria-label="Enable focus rules"><span class="slider"></span></span></label>
   </header>
 
-  <main id="settings" aria-live="polite">
+  <div class="intro"><span class="intro-title">Your viewing, your rules</span><span id="summary" aria-live="polite"></span></div>
+
+  <main id="settings">
     <section class="group">
       <h2>Home &amp; navigation</h2>
       <div class="rows">
+        <label class="row"><span>Hide suggestions when search is empty</span><input type="checkbox" data-key="hideEmptySearchSuggestions"></label>
         <label class="row"><span>Homepage feed</span><input type="checkbox" data-key="hideHomeFeed"></label>
-        <label class="row"><span>Shorts</span><input type="checkbox" data-key="hideShorts"></label>
+        <label class="row"><span>Hide Subscriptions<small>Hide the sidebar channel list and send the Subscriptions feed to Home.</small></span><input type="checkbox" data-key="hideSubscriptions"></label>
+        <label class="row"><span>Redirect Home to Subscriptions<small id="redirect-hint" hidden>Paused while Hide Subscriptions is on.</small></span><input type="checkbox" data-key="redirectHomeToSubscriptions"></label>
+        <label class="row"><span>Hide Shorts<small>Hide Shorts shelves and individual Shorts in results.</small></span><input type="checkbox" data-key="hideShorts"></label>
         <label class="row"><span>Explore and Trending</span><input type="checkbox" data-key="hideExploreTrending"></label>
         <label class="row"><span>More from YouTube</span><input type="checkbox" data-key="hideMoreFromYouTube"></label>
-        <label class="row"><span>Hide/redirect Subscriptions</span><input type="checkbox" data-key="hideSubscriptions"></label>
       </div>
     </section>
 
@@ -45,6 +46,7 @@
         <label class="row"><span>Channel and subscribe button</span><input type="checkbox" data-key="hideChannel"></label>
         <label class="row"><span>Video description</span><input type="checkbox" data-key="hideDescription"></label>
         <label class="row"><span>Comments</span><input type="checkbox" data-key="hideComments"></label>
+        <label class="row"><span>Comment profile photos</span><input type="checkbox" data-key="hideProfilePhotos"></label>
         <label class="row"><span>End-screen video suggestions</span><input type="checkbox" data-key="hideEndScreenVideos"></label>
         <label class="row"><span>End-screen cards</span><input type="checkbox" data-key="hideEndScreenCards"></label>
       </div>
@@ -66,7 +68,7 @@
         <label class="row"><span>Hide annotations and cards</span><input type="checkbox" data-key="disableAnnotations"></label>
       </div>
     </section>
-    <p class="note" id="status">Settings save automatically.</p>
+    <p class="note" id="status" role="status">Settings save automatically.</p>
   </main>
   <script src="popup.js"></script>
 </body>

@@ -1,26 +1,9 @@
 # YouTube Focus Controls for Safari
 
-A personal Safari Web Extension that recreates the documented YouTube controls from Unhook as an independent implementation. It is not affiliated with or endorsed by Unhook, YouTube, Google, or Apple, and it does not use Unhook's name or source code.
+A personal Safari extension for choosing what appears on YouTube. Version **1.0.2 (build 5)** adds **Hide suggestions when search is empty** under **Home & navigation**. Turn it on to hide the dropdown until you type. Clearing the search field hides it again.
 
-## Install temporarily in Safari on Mac
+- [Signed macOS app ZIP](YouTube-Focus-Controls-1.0.2-macOS.zip) — the Apple silicon development build used on this Mac.
+- [Extension ZIP](YouTube-Focus-Controls-1.0.2-extension.zip) — web extension files for temporary installation.
+- [Complete Xcode project and extension source ZIP](YouTube-Focus-Controls-1.0.2-source.zip) for rebuilding the app.
 
-1. In Safari, choose **Safari → Settings → Advanced** and turn on **Show features for web developers**.
-2. Choose **Safari → Settings → Developer**, select **Allow unsigned extensions**, and authenticate if Safari asks.
-3. In that Developer tab, choose **Add Temporary Extension…** and select this folder (or its ZIP file).
-4. Open **Safari → Settings → Extensions** and enable **YouTube Focus Controls**. Grant access to YouTube when Safari asks.
-5. Reload YouTube, then use the toolbar extension button to choose what to hide.
-
-Safari disables unsigned extensions when it quits and may reset the unsigned-extension setting. Repeat the relevant steps after restarting Safari. For a persistent, signed Safari app or an iPhone/iPad version, this web extension needs to be packaged and signed through Xcode and distributed as an app.
-
-## Controls
-
-The popup has a master switch and individual controls for the homepage feed, sidebar, recommendations, live chat, playlists, Shorts, end-screen suggestions and cards, comments, mixes, merch/offers, video information/buttons/channel/description, header/notifications, search shelves, Explore/Trending, YouTube guide links, subscriptions, autoplay, and annotations/cards.
-
-Settings are stored locally in Safari. The extension only requests access to YouTube and YouTube's embedded-video domain. YouTube changes its page structure over time, so a selector may need updating if one feature stops applying.
-
-## Notes
-
-- All individual rules start off. Turn on the ones you want in the popup.
-- “Disable autoplay” clicks YouTube's player autoplay control when it is present; this is best-effort because the control is created dynamically.
-- “Hide and redirect Subscriptions” removes the guide link and redirects `/feed/subscriptions` to YouTube Home while enabled.
-- Safari on iPhone and iPad requires an Xcode app wrapper and signing; this folder is intended for Safari on Mac.
+To rebuild for macOS, open the project in Xcode, select **YouTube Focus Controls (macOS)** and **My Mac**, and build using your development signing team. Keep the two source directories alongside one another so Xcode can locate the extension resources.
